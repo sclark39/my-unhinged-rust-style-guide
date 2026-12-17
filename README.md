@@ -87,3 +87,7 @@ I don't remember when I started banning greater-than operators in my code, but I
 Many of the smaller idioms are just things I invented along the way, because I felt they made the code easier and quicker for me to read; or decisions I made to try to smooth out the idiosycrantic style of standard Rust code which was making it hard for me to follow despite all my experience with other languages.
 
 None of these rules are the fastest way to write code. Each one earned its place by making code easier to read, and with an AI doing the typing, that is the only test left.
+
+## License
+
+[MIT](LICENSE). Copy it, change it, and use it in your own projects.
