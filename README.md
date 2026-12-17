@@ -56,7 +56,7 @@ These rules do not depend on the layout and apply to any Rust project:
 3. Allow the lints the style trips, at the top of every crate root:
 
    ```rust
-   #![allow(non_snake_case, non_upper_case_globals, unused_parens, clippy::needless_return)]
+   #![allow(non_snake_case, non_upper_case_globals, unused_parens, clippy::needless_return, clippy::manual_range_contains)]
    ```
 
 4. Add the `Any` alias to your core crate's `lib.rs`, then import it wherever you use it (`use crate::Any;`, or `use your_core_crate::Any;` from other crates):

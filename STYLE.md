@@ -248,7 +248,7 @@ says which module it is in every editor tab and search result.
 rustfmt cannot produce this layout, so `rustfmt.toml` disables formatting for the workspace; the
 compiler and `cargo clippy` remain the automatic checks. Every crate root allows the lints these
 conventions trip (`non_snake_case`, `non_upper_case_globals`, `unused_parens`,
-`clippy::needless_return`) and nothing else.
+`clippy::needless_return`, `clippy::manual_range_contains`) and nothing else.
 
 ## Tests
 
