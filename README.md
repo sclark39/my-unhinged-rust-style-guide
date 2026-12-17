@@ -1,8 +1,8 @@
 # My unhinged Rust style guide
 
-A Rust style that deliberately departs from rustfmt and the standard naming conventions.
+A Rust style that deliberately departs from rustfmt and the standard naming conventions. 
 It is written for maintainers who know programming but may be learning Rust, so it favours readable
-behaviour, explicit control flow and descriptive names over idiom and brevity.
+behaviour, explicit control flow and descriptive names over idiom and brevity. 
 
 ```rust
 pub fn NoteAttack(state: &mut State, tMs: Ms, target: EntityId, lastAttacker: Option<EntityId>)
@@ -67,15 +67,23 @@ These rules do not depend on the layout and apply to any Rust project:
 
 If you work with a coding agent, point its instructions file at `STYLE.md` too.
 
-## Influences
+## Concept and Background
 
-Where the rules came from:
+Every style guide is a trade-off. We write coding standards because we want code that is easy to read and maintain, but someone has to type it, and most engineers are lazy: we'd rather write whatever is fastest. So a style guide could only ask for as much readability as people would put up with writing. Now I can create standards that are impossibly annoying to write, and the AI won't care. This guide is my toy experiment in that direction: optimize for readability and comprehension, with no compromise.
 
-- **Spaces inside parentheses:** from Infinity Ward's style guide for working on Call of Duty's engine. It is a habit I have been unable to break in nearly 15 years.
-- **Long function names:** from a great engineer at Disney Interactive, who suggested that the less you want someone changing a function, or the more complicated it is, the longer its name should be. Anyone who uses or changes it then does so with eyes wide open. Making a name more annoying to type is a great strategy for protecting complexity.
-- **Horstmann braces:** in high school and college I indented K&R. Once I got into the industry and worked more with other people, Allman became my default. I have always been curious what a large project would look like in Horstmann, but no auto-formatting tool really supports it.
-- **The `k` prefix:** from Natural Selection 2, where every tuning and balance variable started with `k`.
-- **No greater-than:** reading a comparison used to take mental gymnastics, because I had to flip the sides in my head. Comparisons read much faster when they always point the same way. The ban also keeps `>` comparators from being confused with `->` and `=>` operators, a nice bonus.
-- **The smaller idioms:** many of them are things I invented along the way, because they made the code easier and quicker for me to read.
+Most of these rules have a story behind them. Either something I picked up along the way, or just the prettiest way that made the most sense to me.
 
-Coding agents are what tied these together. They made me realize that the most important thing in a style guide is readability. I can make a style that is impossibly annoying to write, and the AI won't care. Engineering is all about tradeoffs, so a style guide can now be optimized for comprehension over ease of typing. The extra verbosity and structure also make the code more self-documenting, so my theory is that an AI has an easier time working in a codebase like this.
+The concept of overly verbose function names are from the wisdom of a great engineer and mentor I worked under at Disney Interactive. He felt that the less you want someone changing your function, or the more complicated it is, the longer its name should be  (and ironically, he had terrible spelling). The idea was, anyone who uses it or changes it then does so with eyes wide open. 
+
+Around this time I also started reading about different indentation styles, and found that through high school and college I was very much a K & R style indenter. After I got into the industry and had to work more with other people, Allman necessarily was my default. But I read about Horstmann indenation which seemed like a lovely middle ground between the two. I've always been curious what a large project would look like indented with Horstmann, but auto-formatting tools generally don't support it. So here we are, technology has caught up and Horstmann style is possible!
+
+When I began work at Infinity Ward I remember how irritating the style guide initially was, it called for of extra spaces inside parenthesis and around operators, creating tons of extra padding. It took a little bit of time on Call of Duty to build the habit, but now it's been nearly 15 years and I still can't break the habit. I must admit after I got past the frustration of hitting the spacebar so much more, it does make the code easier to read.
+
+The `k` on constants comes from my time on Natural Selection 2, where every tuning and balance variable started with `k`. 
+In many styles, `k` prefixed variables are meant to indicate constant variables. But in games, we generally want our design values to be editable on the fly, even if they are conceptually "constants". So, here, `k` doesn't mean code constant - it means an "unchanging" tuning or balance value.
+
+I don't remember when I started banning greater-than operators in my code, but I remember why. Whenever I was skimming code and hit a comparison, I had to do mental gymnastics to work out which direction it went, flipping the sides in my head. Smaller on the left always made more sense to me, and I've found it to be a much faster read when every comparison goes the same direction. The ban also keeps `>` comparators from being confused with `->` and `=>` operators, a nice bonus.
+
+Many of the smaller idioms are just things I invented along the way, because I felt they made the code easier and quicker for me to read; or decisions I made to try to smooth out the idiosycrantic style of standard Rust code which was making it hard for me to follow despite all my experience with other languages.
+
+None of these rules are the fastest way to write code. Each one earned its place by making code easier to read, and with an AI doing the typing, that is the only test left.
