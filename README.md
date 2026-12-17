@@ -1,6 +1,6 @@
 # My unhinged Rust style guide
 
-A Rust style that ignores most of what rustfmt and the standard naming lints ask for, on purpose.
+A Rust style that deliberately departs from rustfmt and the standard naming conventions.
 It is written for maintainers who know programming but may be learning Rust, so it favours readable
 behaviour, explicit control flow and descriptive names over idiom and brevity.
 
@@ -24,18 +24,19 @@ pub fn NoteAttack(state: &mut State, tMs: Ms, target: EntityId, lastAttacker: Op
 - [STYLE.md](STYLE.md): the rules, and the reasons behind many of them.
 - [STYLE_SAMPLES.rs](STYLE_SAMPLES.rs): one sample per code shape, for reference. It is not meant to compile. Where the two disagree on layout, this file wins.
 
-## The unhinged parts
+## Syntax and layout
 
 - **Naming:** functions and fields are `CamelCase`, locals are `camelCase`, booleans are `bName` and tuning values are `kName`.
 - **`Some` is spelled `Any`:** `if let Any( value ) = self.Get(frame)`.
 - **Horstmann braces:** the opening brace gets its own line and shares it with the first statement. Data definitions use Allman braces instead.
-- **Spaced conditions:** `if ( attackCount >= maxAttacks )`, but `if bCounter`.
+- **Spaced conditions:** `if ( maxAttacks <= attackCount )`, but `if bCounter`.
+- **No greater-than:** comparisons use only `<` and `<=`, so the smaller side is always on the left.
 - **Explicit `return`:** every function longer than one line ends with one.
 - **No rustfmt:** it can't produce this layout, so it is turned off.
 
-## The less unhinged parts
+## Names, comments and structure
 
-These carry over to any Rust project, whatever its braces look like:
+These rules do not depend on the layout and apply to any Rust project:
 
 - [Names](STYLE.md#a-names-length-follows-the-functions-weight) get longer as a function gets easier to misuse, and must stay true as the code changes.
 - [Comments](STYLE.md#comments) say what the code can't: no copied numbers, history, ticket ids or `TODO`s.

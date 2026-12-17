@@ -40,12 +40,16 @@ else
     reason = Reason::None;
 }
 
+// # comparisons use only < and <=, never > or >=: the smaller side is always on the left
+if ( maxAttacks <= attackCount )
+{   return Decision::Refused(Reason::MaxAttacks); }
+
 // # one-line if on a let: stays on the let line while the trimmed line fits in 80 columns
 let action: Action = if ( weapon == Weapon::Melee ) { Action::Strike } else { Action::Shoot };
 
 // # one-line if on a let, trimmed line over 80 columns: break after the =, one indent
 let secondsLeftFloored: f64 =
-    if ( secondsLeft > kMinSecondsLeft ) { secondsLeft } else { kMinSecondsLeft };
+    if ( kMinSecondsLeft < secondsLeft ) { secondsLeft } else { kMinSecondsLeft };
 
 // # if on a let producing several values: always multi-line, one branch per line;
 // # tuple values and tuple patterns are spaced inside the parentheses, tuple types are not;
@@ -237,7 +241,7 @@ pub fn Evaluate(context: &CombatContext, tuning: &Tuning, state: &State) -> Deci
         {   ( state.AttackCount, kMaxAttacks, state.LastAttackMs ) };
 
     // 5. pacing: the per-round cap, then the gap since the last attack on this path
-    if ( attackCount >= maxAttacks )
+    if ( maxAttacks <= attackCount )
     {   return Decision::Refused(Reason::MaxAttacks); }
 
     let bAttackedBefore: bool = lastAttackMs != 0;

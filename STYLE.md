@@ -104,6 +104,7 @@ same change. A long name is reviewed like any other claim: the body must do what
 - Prefer ordinary `for`/`while` loops over iterator chains longer than one adapter.
 - Use `match` when explicit cases clarify behaviour; use `if let`, `let ... else` and `?` when they simplify the surrounding logic.
 - Use `.is_some()` / `.is_none()` for existence checks; pattern-match when the contained value is used.
+- Never compare with `>` or `>=`. Write every ordering comparison with `<` or `<=`, so the smaller side is always on the left and it reads left to right like a number line: `kMinSecondsLeft < secondsLeft`, `maxAttacks <= attackCount`, `0 < hitCount`. A cast on the left needs parentheses, `(hitCount as u32) < hitLimit`, because Rust reads `u32 <` as the start of a generic type.
 - Give intermediate results names instead of nesting calls; one `format!` per row column group is better than one 300-character line.
 - Write the type on a `let` when inference would hide useful information (a numeric unit, an `Option`, a container of what).
 - Keep ownership, borrowing, error handling and side effects visible: no hidden `clone()` in a chain, no `unwrap()` outside tests without a comment saying why it cannot fail.
@@ -127,7 +128,7 @@ lines describing each. When this text and that file disagree, the file wins. The
 
 ### Parentheses and spacing
 
-- A condition that is an operator expression (comparison, arithmetic, `&&`, `||`) is wrapped with a space inside each parenthesis: `if ( attackCount >= maxAttacks )`, `else if ( player.LastInputMs == 0 )`, `while ( count < 60 )`. A bare name or a single call takes none: `if bCounter`, `if IsCounter(target, lastAttacker)`. `if let`, `while let` and `let ... else` cannot take them.
+- A condition that is an operator expression (comparison, arithmetic, `&&`, `||`) is wrapped with a space inside each parenthesis: `if ( maxAttacks <= attackCount )`, `else if ( player.LastInputMs == 0 )`, `while ( count < 60 )`. A bare name or a single call takes none: `if bCounter`, `if IsCounter(target, lastAttacker)`. `if let`, `while let` and `let ... else` cannot take them.
 - The `for` iterable is wrapped the same way: `for frame in ( endFrame.saturating_sub(kHistoryFrames)..endFrame )`.
 - Tuple values and tuple patterns are spaced inside: `( sum, count )`, `let ( weapon, target ): (Weapon, EntityId) =`, `for ( index, unit ) in ( ... )`. Tuple types are tight: `(u16, u16, Ms)`.
 - In a pattern (match arm, `if let`, `let ... else`) a variant with a payload is spaced inside: `Ok( chosen )`, `Err( reason )`, `Any( value )`, `Any(( weapon, target ))`. Constructing a value is a call and stays tight: `Any(target)`, `Err(Reason::NoTarget)`, `EntityId(7)`, `Decision::Refused(reason)`.
