@@ -66,3 +66,16 @@ These rules do not depend on the layout and apply to any Rust project:
    ```
 
 If you work with a coding agent, point its instructions file at `STYLE.md` too.
+
+## Influences
+
+Where the rules came from:
+
+- **Spaces inside parentheses:** from Infinity Ward's style guide for working on Call of Duty's engine. It is a habit I have been unable to break in nearly 15 years.
+- **Long function names:** from a great engineer at Disney Interactive, who suggested that the less you want someone changing a function, or the more complicated it is, the longer its name should be. Anyone who uses or changes it then does so with eyes wide open. Making a name more annoying to type is a great strategy for protecting complexity.
+- **Horstmann braces:** in high school and college I indented K&R. Once I got into the industry and worked more with other people, Allman became my default. I have always been curious what a large project would look like in Horstmann, but no auto-formatting tool really supports it.
+- **The `k` prefix:** from Natural Selection 2, where every tuning and balance variable started with `k`.
+- **No greater-than:** reading a comparison used to take mental gymnastics, because I had to flip the sides in my head. Comparisons read much faster when they always point the same way. The ban also keeps `>` comparators from being confused with `->` and `=>` operators, a nice bonus.
+- **The smaller idioms:** many of them are things I invented along the way, because they made the code easier and quicker for me to read.
+
+Coding agents are what tied these together. They made me realize that the most important thing in a style guide is readability. I can make a style that is impossibly annoying to write, and the AI won't care. Engineering is all about tradeoffs, so a style guide can now be optimized for comprehension over ease of typing. The extra verbosity and structure also make the code more self-documenting, so my theory is that an AI has an easier time working in a codebase like this.
